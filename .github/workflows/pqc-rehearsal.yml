@@ -32,5 +32,6 @@ jobs:
           cargo build -p eggup-eggfetch --example pqc_rehearsal --locked
       - name: Build and test against exact disposable upstream peer
         run: |
+          cp scripts/pqc-loopback-peer.rs .qualification/eggfetch/crates/eggfetch-cli/examples/pqc_release_peer.rs
           cargo build --manifest-path .qualification/eggfetch/Cargo.toml --locked -p eggfetch-cli --example pqc_release_peer
           python3 scripts/pqc-rehearsal.py target/debug/examples/pqc_rehearsal .qualification/eggfetch/target/debug/examples/pqc_release_peer
