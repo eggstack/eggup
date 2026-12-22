@@ -5,7 +5,9 @@
 #![doc = "Implements `eggup-acquisition::AcquisitionTransport` without release or"]
 #![doc = "fallback authority. See `README.md` for the single policy configuration point."]
 
-use eggfetch_core::{Client, HttpVersionPolicy, ProxyEnvironment, RedirectPolicy, Timeout};
+use eggfetch_core::{
+    Client, HttpVersionPolicy, PqcPolicy, ProxyEnvironment, RedirectPolicy, Timeout, TlsConfig,
+};
 use eggup_acquisition::{
     AcquisitionError, AcquisitionRequest, AcquisitionTransport, ArtifactEvidence, CancelFlag,
     FetchLimits, FetchOutcome, MetadataBytes,
@@ -167,6 +169,7 @@ impl EggfetchConfig {
         let builder = Client::builder()
             .user_agent(&self.user_agent)
             .http_version_policy(HttpVersionPolicy::Http1Only)
+            .tls_config(TlsConfig::builder().pqc_policy(PqcPolicy::PreferHybrid).build())
             .redirect_policy(self.redirect_policy())
             .timeout(self.timeout())
             .automatic_decompression(false);
@@ -215,7 +218,7 @@ impl EggfetchTransport {
     /// Returns the exact Eggfetch dependency version used.
     pub fn eggfetch_version() -> &'static str {
         // Recorded at qualification time; updated when the dependency changes.
-        "eggfetch-core 0.4.0 (http1,tls-rustls,tls-native-roots,proxy; no compression/cookies/retry/json)"
+        "eggfetch-core 0.4.1 candidate 4807aa1 (http1,tls-rustls,tls-native-roots,proxy,tls-aws-lc-pqc; no compression/cookies/retry/json)"
     }
 
     fn block_on<F, T>(&self, fut: F) -> Result<T, AcquisitionError>

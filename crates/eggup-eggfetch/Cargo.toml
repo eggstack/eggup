@@ -22,7 +22,7 @@ workspace = true
 
 [dependencies]
 eggup-acquisition = { version = "0.2", path = "../eggup-acquisition" }
-eggfetch-core = { version = "0.4.0", default-features = false, features = ["http1", "tls-rustls", "tls-native-roots", "proxy"] }
+eggfetch-core = { git = "https://github.com/eggstack/eggfetch.git", rev = "4807aa17d3a986ccd43b47821133c9fac01242f2", default-features = false, features = ["http1", "tls-rustls", "tls-native-roots", "proxy", "tls-aws-lc-pqc"] }
 tokio = { version = "1", default-features = false, features = ["rt", "time", "fs", "io-util", "net"] }
 futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
 
