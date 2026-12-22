@@ -25,8 +25,8 @@ jobs:
       - name: Resolve exact staging dependency and check adapter
         run: |
           cargo fmt --all
-          cargo check -p eggup-eggfetch --all-targets
-          git diff -- Cargo.lock
+          cargo check -p eggup-eggfetch --all-targets --locked
+          git diff --exit-code -- Cargo.lock
           cargo test -p eggup-eggfetch --all-targets --locked
           cargo test -p eggup-acquisition --all-targets --locked
           cargo build -p eggup-eggfetch --example pqc_rehearsal --locked

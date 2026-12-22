@@ -660,7 +660,7 @@ mod tests {
         assert_eq!(t.config().total_timeout, DEFAULT_TOTAL_TIMEOUT);
         assert_eq!(
             EggfetchTransport::eggfetch_version(),
-            "eggfetch-core 0.4.0 (http1,tls-rustls,tls-native-roots,proxy; no compression/cookies/retry/json)"
+            "eggfetch-core 0.4.1 candidate 4807aa1 (http1,tls-rustls,tls-native-roots,proxy,tls-aws-lc-pqc; no compression/cookies/retry/json)"
         );
     }
 
