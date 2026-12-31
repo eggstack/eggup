@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-No unpublished package changes.
+- Upgrade the workspace implementation dependency to `eggfetch-core ^0.5.0`, retaining `default-features = false` and the same four explicit features (`http1`, `tls-rustls`, `tls-native-roots`, `proxy`). This does not opt into HTTP/3 or the upstream PQC default, change adapter/release policy, or alter the public adapter API. The published `eggup-eggfetch 0.2.2` remains on `eggfetch-core ^0.4.0`. Source candidate only; no publication or consumer migration.
 
 ## 0.2.2 — 2026-11-22
 

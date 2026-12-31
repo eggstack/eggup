@@ -40,6 +40,9 @@ acquisition-policy change. M021 later moved only the workspace source to eggfetc
 0.4.0; the published 0.2.1 artifact remains on 0.3.0. The `v0.2.1` tag and GitHub
 Release still point at Core's 0.2.1 source commit; M022 did not move them. The immutable
 Core 0.2.0 package lacks the contract documents, and Eggpack 0.2.0 remains unchanged.
+M024 advances the workspace adapter's implementation dependency to Eggfetch 0.5.0
+without changing the workspace version or publication state. The immutable
+published adapter 0.2.2 still requires Eggfetch ^0.4.0.
 Check crates.io again when choosing a version, since registry state can change
 independently of this repository.
 
