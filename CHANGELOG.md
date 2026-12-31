@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-No additional package changes beyond the selective 0.2.2 publication sequence are recorded here.
+- Acquisition Transport M024 updates only the workspace Eggfetch adapter implementation dependency to `eggfetch-core ^0.5.0`. The explicit HTTP/1 and TLS feature policy, adapter API, workspace version, and Eggpack exact pins are unchanged. The published adapter `0.2.2` remains on `^0.4.0`; this is unpublished source qualification, not a new release.
 
 ## 0.2.2 — selective publications completed 2026-11-22
 

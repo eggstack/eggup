@@ -60,7 +60,7 @@ published `eggup-eggfetch 0.2.1` from `2a33cfe4712dfb88a823614ee6f6a439ecdf792e`
 dependency to 0.4.0 and is hosted-qualified on implementation commit
 `8af7db87cf188859ee8b3222aed8f4a6c9b74ed7` (run
 [44879536834](https://github.com/eggstack/eggup/actions/runs/44879536834)); the published 0.2.1
-package remains on 0.3.0. M021 changed no Eggup package version or published artifact. The `0.2.2` source version is shared by all eight workspace crates, but publication is selective.
+package remains on 0.3.0. M021 changed no Eggup package version or published artifact. M024 advances only the workspace adapter implementation dependency to Eggfetch 0.5.0, with unchanged explicit default-off feature policy. Published adapter 0.2.2 remains on ^0.4.0; the source candidate is not a publication. The `0.2.2` source version is shared by all eight workspace crates, but publication is selective.
 Core M022 and Archive M009 published Core and Archive. Acquisition Transport M023 published Acquisition
 and Eggfetch 0.2.2 from source SHA `cf6fcc1706f353a0c5e4c4d3e0071c482993f974` (checksums
 `4000935b1d4d384eaba066c9742e70f91d5cb3dd12618ac3aa79d654e2aab865` and
@@ -85,7 +85,7 @@ did not move that tag. `eggup-transport-footprint` is `publish = false`.
                             |            |
         +-------------------+            +----------------+
         |                                         |
-   eggup-curl  ------\                    eggup-eggfetch  (eggfetch-core 0.4 + tokio)
+   eggup-curl  ------\                    eggup-eggfetch  (eggfetch-core 0.5 + tokio)
                      >-- eggup-acquisition <-----/         (zero dependencies)
                      |   (seam + fixture + composition)
    eggup-eggpack ----+        |         +----- eggup-transport-footprint

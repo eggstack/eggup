@@ -17,7 +17,8 @@ Policy (single configuration point in `EggfetchTransport::strict`):
   closed, never silently direct;
 - bounded metadata in memory; artifact bodies stream to disk chunk-by-chunk,
   never buffered as one allocation;
-- no automatic retry; no decompression/cookies/retry features;
+- no configured logical retry policy; no compression, cookies, JSON, HTTP/3,
+  or AWS-LC/PQC features enabled (upstream defaults remain disabled);
 - 404 is typed distinctly (`NotFound`) but never triggers fallback inside the
   adapter; checksum mismatch, TLS errors, malformed metadata, timeouts, 5xx,
   and redirect-policy violations are hard failures.
