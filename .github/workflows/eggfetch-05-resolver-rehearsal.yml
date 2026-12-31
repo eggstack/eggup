@@ -1,0 +1,62 @@
+name: EggUp isolated EggFetch 0.5 resolver rehearsal
+on:
+  push:
+    branches: [work/eggfetch-0.5-resolver-rehearsal]
+    paths: [.github/workflows/eggfetch-05-resolver-rehearsal.yml]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 1354f060f6f8e366872bbc5f6514a5a725df0b83
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@fa04a1451ff1842e2626ccb99004d0195b455a88
+        with:
+          toolchain: "1.89"
+          components: rustfmt, clippy
+      - name: Stage dependency-only fixture
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('crates/eggup-eggfetch/Cargo.toml')
+          s=p.read_text()
+          a='eggfetch-core = { version = "0.4.0", default-features = false, features = ["http1", "tls-rustls", "tls-native-roots", "proxy"] }'
+          assert s.count(a)==1
+          p.write_text(s.replace(a,a.replace('0.4.0','0.5.0')))
+          p=Path('crates/eggup-eggfetch/src/lib.rs')
+          s=p.read_text()
+          a='eggfetch-core 0.4.0 (http1,tls-rustls,tls-native-roots,proxy; no compression/cookies/retry/json)'
+          assert s.count(a)==2
+          p.write_text(s.replace(a,a.replace('0.4.0','0.5.0')))
+          PY
+          cargo +1.89 update -p eggfetch-core --precise 0.5.0
+      - name: Emit exact public resolver lock and verify release identity
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,base64,tomllib
+          b=Path('Cargo.lock').read_bytes()
+          p=tomllib.loads(b.decode())['package']
+          expected={'eggfetch-core':'9b7cbb546e1b770b76e5ee35f84ae502596741d018fecc4cd85efa4a6f5bfe00','eggfetch-http-connect':'f5cdde2a3a9eeb0a785e82e56a32d35cf02815b8418914601f4a0579804a3e19'}
+          for n,h in expected.items():
+              x=[x for x in p if x['name']==n]
+              assert len(x)==1 and x[0]['version']=='0.5.0' and x[0]['checksum']==h and x[0]['source']=='registry+https://github.com/rust-lang/crates.io-index',x
+          assert all(not x.get('source','').startswith('git+') for x in p)
+          print('EGGUP_LOCK_SHA256',hashlib.sha256(b).hexdigest(),len(b),flush=True)
+          e=base64.b64encode(b).decode()
+          for i in range(0,len(e),800):
+              print('EGGUP_LOCK_%04d '%(i//800)+e[i:i+800],flush=True)
+          print('EGGUP_LOCK_END',len(e),flush=True)
+          PY
+      - name: Qualify adapter and footprint at pinned MSRV
+        run: |
+          cargo +1.89 fmt --all -- --check
+          cargo +1.89 tree -p eggup-eggfetch --locked -e normal,build
+          cargo +1.89 tree -p eggup-transport-footprint --no-default-features --features curl --locked -e normal,build
+          cargo +1.89 check --workspace --all-targets --locked
+          cargo +1.89 test -p eggup-eggfetch --all-targets --locked
+          cargo +1.89 clippy -p eggup-eggfetch --all-targets --locked -- -D warnings
