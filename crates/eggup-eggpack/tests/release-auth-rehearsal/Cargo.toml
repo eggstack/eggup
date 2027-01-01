@@ -1,0 +1,15 @@
+[workspace]
+
+[package]
+name = "eggup-release-auth-rehearsal"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[dev-dependencies]
+eggnet-sign = { path = "../../../../../eggserve/crates/eggnet-sign" }
+eggup-eggpack = { path = "../.." }
+eggup-core = { path = "../../../eggup-core" }
+eggpack-manifest = "=0.1.2"
+tempfile = "=3.27.0"

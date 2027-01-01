@@ -296,6 +296,12 @@ about `eggup-eggfetch`. Clippy and tests stay green; only a reviewer reading
 never runs (§5.3), the boundary check is the step most likely to be skipped
 under time pressure, and it is the one that protects the layered design.
 
+The separate [release-authentication rehearsal workflow](../.github/workflows/release-auth-rehearsal.yml)
+uses its own nonpublished fixture workspace and exact sibling EggServe
+checkout on Linux, macOS and Windows. It adds no product dependency,
+authority or publication step and does not replace the five ordinary CI
+jobs.
+
 ## 5. The CI matrix
 
 `.github/workflows/ci.yml` — triggers `push` and `pull_request` (`ci.yml:3-5`),

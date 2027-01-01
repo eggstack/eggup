@@ -818,6 +818,14 @@ fails against the pre-M006 manifest, where `sha2 = "0.10.9"` was a
 `[dependencies]` entry. The Unix-only fixtures (symlink, FIFO ordering, and the
 mode-`000` open failure) do not run on Windows.
 
+### Isolated release-authentication rehearsal
+
+The standalone [qualification fixture](../crates/eggup-eggpack/tests/release-auth-rehearsal/README.md)
+exercises signature-before-parse with exact unpublished eggnet-sign source and
+actual direct-artifact staged integrity. It is outside the adapter's product
+dependency graph and does not define a release policy, wire envelope, or
+production preflight API. See the corresponding implementation plan for scope.
+
 ### Focused commands
 
 ```sh
